@@ -1,4 +1,7 @@
-"""Funniest One-Line Excuse: a 400-line config file to print hello world."""
+"""Funniest One-Line Excuse: a 400-line config file to print hello world.
+
+Twelve lines do the printing; the other 388 are camouflage.
+"""
 
 import os
 
