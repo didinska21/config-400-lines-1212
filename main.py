@@ -14,6 +14,7 @@ MIDDLE = "12 lines print it, and 388 make sure "
 ENDING = "no future agent can tell which 12."
 SENTENCE = OPENING + MIDDLE + ENDING
 
+# The house harness reads exactly this path, nothing else.
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
