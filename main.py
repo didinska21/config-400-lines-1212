@@ -1,21 +1,26 @@
-"""Funniest One-Line Excuse: a 400-line config file to print hello world.
+"""Excuse generator for the overbuilt hello-world config.
 
-Twelve lines do the printing; the other 388 are camouflage.
+The joke, in one breath: a tiny printing core hiding inside
+a much larger pile of configuration that exists purely so
+nobody can tell which part actually does the work.
 """
 
-import os
+from pathlib import Path
 
-LINE = (
-    "I wrote a 400-line config for hello world: 12 lines print it, "
-    "and 388 make sure no future agent can tell which 12."
-)
+# Kept in pieces so the sentence reads as one line on disk
+# only once the program has run.
+OPENING = "I wrote a 400-line config for hello world: "
+MIDDLE = "12 lines print it, and 388 make sure "
+ENDING = "no future agent can tell which 12."
+SENTENCE = OPENING + MIDDLE + ENDING
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def emit() -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(SENTENCE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
